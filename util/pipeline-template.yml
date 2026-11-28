@@ -386,7 +386,7 @@ test dreamcast-emu:
     - exec 2> >(tee -a "${BUILD_DIR}/results.txt" >&2)
     - lxdream-nitro -H -d -e ${BUILD_DIR}/${ARTIFACT_DIR}/${BINARY_NAME}${BINARY_EXTENSION}
     - cp ${BUILD_DIR}/results.txt ${BUILD_DIR}/results2.txt
-    - grep "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
+    - grep -F "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
 
 test dreamcast-physical:
   stage: test 
@@ -416,7 +416,7 @@ test dreamcast-physical:
     - dc-tool-ip -t ${DC_BBA_IP_ADDR} -x ${BUILD_DIR}/${ARTIFACT_DIR}/${BINARY_NAME}${BINARY_EXTENSION} 
     - hs100.sh -i ${DC_OUTLET_IP_ADDR} off
     - cp ${BUILD_DIR}/results.txt ${BUILD_DIR}/results2.txt
-    - grep "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
+    - grep -F "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
   after_script:
     - killall dc-tool-ip || true
     - hs100.sh -i ${DC_OUTLET_IP_ADDR} off
@@ -449,7 +449,7 @@ test psp:
     - nohup xvfb-run ppsspp -v ${BUILD_DIR}/${ARTIFACT_DIR}/${BINARY_NAME}${BINARY_EXTENSION} || true </dev/null &
     - sleep 50
     - cp ${BUILD_DIR}/results.txt ${BUILD_DIR}/results2.txt
-    - grep "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
+    - grep -F "********************* [   PASS   ] *********************" ${BUILD_DIR}/results2.txt
     - pkill -9 Xvfb || true
   timeout: 2m
 
