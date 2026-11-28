@@ -52,6 +52,10 @@ GBL_EXPORT double        gblAbsoluteError           (double approximate,
                                                      double exact)              GBL_NOEXCEPT;
 GBL_EXPORT double        gblRelativeError           (double approximate,
                                                      double exact)              GBL_NOEXCEPT;
+GBL_EXPORT float         gblAbsoluteErrorf          (float approximate,
+                                                     float exact)               GBL_NOEXCEPT;
+GBL_EXPORT float         gblRelativeErrorf          (float approximate,
+                                                     float exact)               GBL_NOEXCEPT;
 
 
 GBL_EXPORT float         gblDegToRadf (float degrees) GBL_NOEXCEPT;

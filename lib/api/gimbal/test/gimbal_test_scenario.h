@@ -38,6 +38,14 @@
 
 GBL_DECLS_BEGIN
 
+GBL_EXPORT GBL_NO_INLINE const char* gblTestErrorfMessage(char*  pBuffer,
+                                                          size_t size,
+                                                          float  actual,
+                                                          float  precise,
+                                                          float  relative,
+                                                          float  absolute,
+                                                          float  epsilon) GBL_NOEXCEPT;
+
 GBL_FORWARD_DECLARE_STRUCT(GblTestScenario);
 GBL_FORWARD_DECLARE_STRUCT(GblTestSuite);
 

@@ -192,6 +192,21 @@ GBL_EXPORT double gblRelativeError(double approximate, double exact) {
         return INFINITY;
 }
 
+GBL_FP_PRECISE
+GBL_EXPORT float gblAbsoluteErrorf(float approximate, float exact) {
+    return fabsf(exact - approximate);
+}
+
+GBL_FP_PRECISE
+GBL_EXPORT float gblRelativeErrorf(float approximate, float exact) {
+    if(fabsf(exact) > FLT_EPSILON)
+        return gblAbsoluteErrorf(approximate, exact) / fabsf(exact);
+    else if(gblAbsoluteErrorf(approximate, exact) < 0.0001f)
+        return 0.0f;
+    else
+        return INFINITY;
+}
+
 GBL_EXPORT float gblDegToRadf(float degrees) {
     return degrees * (GBL_F_PI / 180.0f);
 }

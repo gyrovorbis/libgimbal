@@ -198,6 +198,32 @@ typedef enum GBL_TEST_ERROR_COMPARISON {
     } GBL_STMT_END
 
 
+#define GBL_TEST_ERRORF(actual, precise, epsilon, cmp)                          \
+    GBL_STMT_START {                                                            \
+        const float gblTestActual_   = (actual);                                \
+        const float gblTestPrecise_  = (precise);                               \
+        const float gblTestEpsilon_  = (epsilon);                               \
+        const float gblTestRelative_ = gblRelativeErrorf(gblTestActual_,        \
+                                                         gblTestPrecise_);      \
+        const float gblTestAbsolute_ = gblAbsoluteErrorf(gblTestActual_,        \
+                                                         gblTestPrecise_);      \
+        if(((cmp) == GBL_TEST_ERROR_ABSOLUTE &&                                 \
+                gblTestAbsolute_ > gblTestEpsilon_) ||                          \
+           ((cmp) == GBL_TEST_ERROR_RELATIVE &&                                 \
+                gblTestRelative_ > gblTestEpsilon_) ||                          \
+           (gblTestAbsolute_ > gblTestEpsilon_ &&                               \
+                gblTestRelative_ > gblTestEpsilon_)) {                          \
+            char gblTestMessage_[160];                                          \
+            GBL_TEST_FAIL("%s", gblTestErrorfMessage(gblTestMessage_,           \
+                                                     sizeof(gblTestMessage_),   \
+                                                     gblTestActual_,            \
+                                                     gblTestPrecise_,           \
+                                                     gblTestRelative_,          \
+                                                     gblTestAbsolute_,          \
+                                                     gblTestEpsilon_));         \
+        }                                                                       \
+    } GBL_STMT_END
+
 #define GBL_TEST_CALL                                GBL_CTX_VERIFY_CALL
 
 //! Reports an enum value to a registered result group, with an optional formatted message.

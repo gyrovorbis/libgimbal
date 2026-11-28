@@ -10,6 +10,22 @@
 #include <gimbal/containers/gimbal_array_map.h>
 #include <gimbal/strings/gimbal_string_ref.h>
 #include <time.h>
+#include <stdio.h>
+
+GBL_EXPORT GBL_NO_INLINE const char* gblTestErrorfMessage(char*  pBuffer,
+                                                          size_t size,
+                                                          float  actual,
+                                                          float  precise,
+                                                          float  relative,
+                                                          float  absolute,
+                                                          float  epsilon) {
+    snprintf(pBuffer, size,
+             "(actual == %.9f) != (expected == %.9f)\n"
+             "\t    ERROR: Rel == %.9f, Abs == %.9f, Max == %.9f",
+             (double)actual, (double)precise, (double)relative, (double)absolute, (double)epsilon);
+
+    return pBuffer;
+}
 
 static const char* GBL_TERM_GREEN_  = "\x1b[32m";
 static const char* GBL_TERM_YELLOW_ = "\x1b[33m";
